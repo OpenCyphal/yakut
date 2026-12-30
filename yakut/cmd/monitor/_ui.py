@@ -13,7 +13,7 @@ import click
 
 
 # errors=ignore is necessary to handle Unicode support limitations on Windows.
-_TEXT_STREAM = click.get_text_stream("stdout", errors="ignore")
+_TEXT_STREAM = click.open_file("-", mode="w", errors="ignore")
 
 
 def refresh_screen(contents: str) -> None:

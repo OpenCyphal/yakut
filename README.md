@@ -310,6 +310,13 @@ If your service call requires multiple arguments, specify them as follows:
 ```bash
 yakut call 125 435:uavcan.node.ExecuteCommand '{command: 65533, parameter: "firmware.bin"}'
 yakut call 125 435:uavcan.node.ExecuteCommand '[65533, "firmware.bin"]'  # Shorter but position-sensitive
+```
+
+To write `Hello!` to the writable string register `example.label` on node 125, select the `string` field of the `uavcan.register.Value` union.
+
+```bash
+y q 125 uavcan.register.access '{name: "example.label", value: {string: "Hello!"}}'
+```
 
 ## Monitoring the network
 

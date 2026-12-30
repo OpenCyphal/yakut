@@ -34,7 +34,11 @@ jobs:
         run: |
           python --version
           sudo apt-get --ignore-missing update || true
-          sudo apt-get install -y linux-*-extra-$(uname -r) ncat
+          sudo apt-get install -y ncat
+          # Ubuntu 26.04 runners already ship vcan in the base kernel modules.
+          if ! modinfo vcan >/dev/null 2>&1; then
+            sudo apt-get install -y "linux-modules-extra-$(uname -r)"
+          fi
           sudo apt-get install -y libsdl2-2.0-0   # For PySDL2. On Windows/macOS the binaries are pulled from PyPI.
           sudo apt-get install -y libasound2-dev  # For RtMidi.
 

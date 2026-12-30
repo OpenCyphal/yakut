@@ -165,7 +165,7 @@ class AppDescriptor:
             info.software_version.major,
             info.software_version.minor,
             info.software_vcs_revision_id or None,
-            info.software_image_crc.sum() or None,
+            int(info.software_image_crc.sum()) or None,
         )
 
     def _log(self, text: str, *args: Any) -> None:
@@ -201,6 +201,7 @@ def _unittest_app_descriptor_from_node_info() -> None:
     assert ad.sw_maj == 26
     assert ad.sw_min == 27
     assert ad.sw_vcs == 0x123456
+    assert isinstance(ad.sw_crc, int)
     assert ad.sw_crc == 0xDEADBEEF
 
     ad = AppDescriptor.from_node_info(
